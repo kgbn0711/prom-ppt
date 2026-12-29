@@ -187,7 +187,7 @@ button.primary,#library .row button:last-child:enabled,#tools .whole,#editPages,
     <label>공백 제외 7자 이상 (pt)<input type="number" id="long" min="10" max="150" required value="88"></label>
     <label>글자색<input type="color" value="#ffff00" id="ink"></label>
     <label>배경색<input type="color" value="#000000" id="bg"></label>
-    <label>곡 사이 빈 슬라이드<input id="gap" type="checkbox" checked></label>
+    <label>매 곡 끝에 빈 슬라이드 추가 (마지막 곡 포함)<input id="gap" type="checkbox" checked></label>
     <button class="primary">적용</button>
   </form>
 </dialog>
@@ -309,7 +309,7 @@ function search() {
 function render() {
   $("order").replaceChildren(...list.map(row));
   $("total").textContent = list.length + "곡";
-  const blanks = $("gap").checked ? Math.max(0,list.length-1) : 0;
+  const blanks = $("gap").checked ? list.length : 0;
   const count = list.reduce((n,s) => n + remaining(s).length, blanks);
   $("download").disabled = !list.length;
   $("summary").textContent = list.length ? "총 " + count + "장 · 빈 화면 " + blanks + "장" : "";
@@ -374,9 +374,10 @@ async function download() {
     const ppt = new PptxGenJS();
     ppt.layout = "LAYOUT_4x3";
     const background = {color:$("bg").value.slice(1)};
-    list.forEach((song,i) => {
-      if (i && $("gap").checked) ppt.addSlide().background = background;
-      remaining(song).forEach((s,n) => {
+    list.forEach(song => {
+      const slides = remaining(song);
+      if ($("gap").checked) slides.push("");
+      slides.forEach((s,n) => {
         const slide = ppt.addSlide();
         slide.background = background;
         const runs = s.split("\n").map(line => ({
@@ -384,7 +385,7 @@ async function download() {
         }));
         slide.addText(runs, {
           x:0, y:0, w:10, h:7.5,
-          margin:0, fontFace:font(), bold:true,
+          margin:0, fontFace:font(), fontSize:Number($("normal").value), bold:true,
           align:"center", valign:"middle", color:$("ink").value.slice(1),
           paraSpaceAfter:0, paraSpaceBefore:0, lang:"ko-KR"
         });
