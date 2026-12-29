@@ -9,11 +9,13 @@ try { theme = localStorage.getItem("prom-theme"); } catch {}
 document.documentElement.dataset.mode = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 </script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--bg:#eff2f6;--panel:#fff;--soft:#f5f7fa;--card:#fff;--ink:#182235;--muted:#526175;--line:#d7dde5;--divide:#e7ebf0;--navy:#183257;--accent:#244e82;--tint:#eaf0f8;--active:#385d91;--good:#176043;--good-bg:#e0f1e8;--warn:#a73638}
 :root[data-mode=dark]{color-scheme:dark;--bg:#111418;--panel:#181b20;--soft:#20242b;--card:#232830;--ink:#f1f4f8;--muted:#adb7c6;--line:#394250;--divide:#2c333d;--navy:#203b61;--accent:#accaf3;--tint:#223247;--active:#91b3e3;--good:#99dfb4;--good-bg:#203a30;--warn:#f9a0a2}
 *{box-sizing:border-box}
-body{font:14px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;background:var(--bg);color:var(--ink)}
+:root{--ui-font:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body{font:14px/1.55 var(--ui-font);letter-spacing:-.012em;background:var(--bg);color:var(--ink)}
 button,input,textarea,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px}
 button{min-height:36px;padding:6px 10px;font-weight:550}
 button:hover:enabled,.row:hover{color:var(--ink);background:var(--soft)}
@@ -46,7 +48,7 @@ input::placeholder{color:var(--muted)}
 .scroll{margin:0;min-height:0;scrollbar-width:thin;overscroll-behavior:contain}
 #library{flex:1} .row{padding:10px 6px;min-height:66px;gap:4px;border-bottom:1px solid var(--divide)}
 .row.selected{background:var(--tint);border-radius:5px;box-shadow:inset 3px 0 var(--active)}
-.row .title{padding:4px 5px;background:none;color:var(--ink);font-size:15px;font-weight:650;line-height:1.45}
+.row .title{padding:4px 5px;background:none;color:var(--ink);font-size:16px;font-weight:600;line-height:1.5}
 .row em{font-weight:400;font-family:inherit;font-size:13px;line-height:1.5;color:var(--muted);font-style:normal}
 #library .row button:nth-child(2){font-size:13px;font-weight:500;border:0;background:none;color:var(--muted);padding:3px 4px}
 #library .row button:last-child{width:34px;height:34px;min-height:34px;font-size:20px;font-weight:500;padding:0;color:var(--accent);background:var(--panel)}
@@ -92,7 +94,8 @@ input[type=checkbox]{accent-color:var(--navy);width:16px;height:16px}
 .miniSlide{width:100%;min-height:75cqw;flex:none;container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;letter-spacing:normal;font-weight:700}
 .miniSlide{padding-block:2cqw}
 .miniSlide>span{flex:none}
-.preview[data-view=list] #pages .body{min-width:0;white-space:pre-wrap;text-align:left}
+.preview[data-view=list] #pages .body{min-width:0;white-space:pre-wrap;text-align:left;font-weight:450;line-height:1.65;letter-spacing:0}
+.orderNo,#info small,#pages .badge{font-family:var(--ui-font);font-variant-numeric:tabular-nums}
 .miniSlide span{white-space:pre-wrap;line-height:1.2;text-align:center;width:100%;overflow-wrap:anywhere}
 #screen{position:relative;container-type:inline-size;aspect-ratio:4/3;max-height:none;width:min(100%,65vh);margin:8px auto 0;border-radius:5px}
 #screen .frame{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;letter-spacing:normal}
@@ -120,7 +123,7 @@ dialog::backdrop{background:#0a132385}
 .tiles .excluded{text-decoration:line-through}.tiles [data-drop=before]{border-left:4px solid var(--good)}.tiles [data-drop=after]{border-right:4px solid var(--good)}
 .tiles .insert{display:none;position:absolute;right:4px;top:4px;font-size:12px;color:var(--good);background:var(--good-bg);min-height:28px;padding:3px 6px}.tiles .firstSlot{left:4px;right:auto}
 .pasting .insert{display:block}.pasting .card small{visibility:hidden}#deletePages{color:var(--warn)}
-#editor{max-height:94dvh}#lyrics{color:var(--ink);background:var(--soft);border-color:var(--line)}
+#editor{max-height:94dvh}#lyrics{font:400 16px/1.65 var(--ui-font);color:var(--ink);background:var(--soft);border-color:var(--line)}
 #preflight{width:min(440px,94vw)}#checks{color:var(--muted);padding-left:1.3em}
 @media(max-width:1200px) and (min-width:1051px){main section{padding-inline:11px}#order .row{flex-wrap:wrap}#order .row .title{min-width:55%}.orderActions{margin-left:auto}}
 @media(max-width:1050px){
