@@ -147,6 +147,104 @@ button.primary,#library .row button:last-child:enabled,#tools .whole,#editPages,
 #gridBody.pasting .card{cursor:default}
 #gridBody.pasting .card small{visibility:hidden}
 @media(max-width:1050px){.preview:not(.showPreview) #pages{flex:none;height:420px}}
+/* 프롬이 — 콘티 작업 화면 */
+:root{--bg:#f6f6f3;--panel:#fff;--ink:#202322;--muted:#646a68;--line:#dedfda;--soft:#f5f5f2;--tint:#fff0e7;--accent:#b33712;--divide:#ebebe7;--signal:#ed5629;--bar:var(--signal)}
+:root[data-mode=dark]{--bg:#111312;--panel:#1c1e1d;--ink:#f8f8f4;--muted:#b1b6b3;--line:#393e3b;--soft:#262a28;--tint:#40291e;--accent:#ff9a70;--divide:#303431}
+body{font:14px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.35px;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font-family:inherit}
+header{height:70px;padding:0 2.3vw;border-bottom:1px solid var(--line);gap:10px}
+header strong{font-size:19px;gap:10px;letter-spacing:-1px}
+header span{display:block;border:0;padding:0;margin:0;color:var(--ink);letter-spacing:-1px;font-size:19px;font-weight:800}
+header strong:after{content:"/";font-weight:400;color:var(--line);font-size:23px}
+header i{background:none;width:auto;height:32px;gap:3px}
+header i b{background:var(--signal);width:4px;height:13px;transform:skew(-9deg)}
+header i b:nth-child(2){height:24px}header i b:nth-child(3){height:31px}header i b:nth-child(4){height:20px}
+#download{border-radius:9px;padding:11px 18px;font-size:14px}
+#download:disabled{opacity:1;background:#373938;color:#eee}
+#settings,#mode{font-size:13px;color:var(--muted);padding:8px}
+main{padding:0;height:calc(100dvh - 70px);grid-template-columns:minmax(300px,29fr) minmax(315px,30fr) minmax(370px,41fr)}
+main section,main section:first-child,main .preview{border-radius:0;padding:24px 1.7vw 16px}
+main .preview{background:var(--bg)}
+main section h2{font-size:18px;letter-spacing:-.8px;margin:0 0 18px;gap:9px;min-height:36px}
+main h2 small{font-size:13px;font-weight:500;color:var(--muted);padding:0;background:none}
+#newSong,#togglePreview{padding:6px 9px;font-size:13px!important;color:var(--ink);border:1px solid var(--line);border-radius:7px;background:var(--panel)}
+.order #editPages{color:var(--ink);background:var(--soft);border-color:var(--line);border-radius:7px}
+#editPages:enabled:hover,#togglePreview:hover,#newSong:hover:enabled{color:var(--accent);background:var(--tint)}
+#search,#name{height:45px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;font-size:14px;background:var(--soft);flex:none}
+#search{padding-left:39px;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19' fill='none' stroke='%23818885' stroke-width='1.8'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13l5 5'/%3E%3C/svg%3E") no-repeat 12px center}
+#notice:empty{display:none}
+.order label{margin:0 0 6px;font-size:12px}
+#summary:not(:empty){margin:-12px 0 16px}
+.row{padding:13px 10px;gap:5px;min-height:69px}
+.row .title{font-size:14px;font-weight:600;line-height:1.45}
+.row em{font:12px/1.45 Arial,sans-serif;letter-spacing:.15px;color:var(--muted);margin-top:5px}
+#library .row button:last-child:enabled{background:transparent;color:var(--ink);border:1px solid var(--line);width:30px;height:30px;border-radius:50%;font-weight:400}
+#library .row button:last-child:enabled:hover{background:var(--ink);color:var(--panel)}
+#library .row button:nth-child(2){font-size:12px;padding:5px;color:var(--muted)}
+.row.selected{box-shadow:inset 3px 0 var(--signal);border-radius:6px}
+#order .row button:not(.title){border:0;background:transparent;padding:5px;color:var(--muted)}
+#order .row button:last-child:hover{color:var(--warn)}
+#order:empty{width:100%;text-align:center;margin:auto}
+#order:empty:before{content:"";display:block;width:160px;height:94px;margin:0 auto 18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 94'%3E%3Cg fill='none' stroke='%23959892' opacity='.48'%3E%3Cpath d='M5 40Q44 15 82 37T155 36M5 49Q44 24 82 46T155 45M5 58Q44 33 82 55T155 54M5 67Q44 42 82 64T155 63M5 76Q44 51 82 73T155 72'/%3E%3C/g%3E%3Cg fill='%23ed5629' transform='rotate(-11 80 45)'%3E%3Cellipse cx='58' cy='60' rx='10' ry='7'/%3E%3Cellipse cx='97' cy='60' rx='10' ry='7'/%3E%3Cpath d='M65 60V17H107V60H103V27H69V60Z'/%3E%3C/g%3E%3C/svg%3E")}
+#order:empty:after{content:"콘티에 첫 곡을 담아보세요";font-size:16px;margin:0;font-weight:700;line-height:1.6}
+.order:has(#order:empty):after{content:"곡 목록의 + 버튼을 누르면 여기에 추가됩니다.";color:var(--muted);font-size:13px;margin:6px auto auto;text-align:center}
+.order:has(#order:empty) #order{margin:auto auto 0}
+#info{font-size:13px;color:var(--muted);margin:0 0 10px;font-weight:500}
+#stripTitle{font-size:16px;font-weight:700;letter-spacing:-.5px;margin:2px 0 12px}
+.preview:not(.showPreview) #pages button{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:16px;line-height:1.62;gap:14px;font-weight:500;margin-bottom:9px;align-items:baseline}
+.preview #pages button.selected{background:var(--tint);border-color:var(--accent);box-shadow:none}
+#pages button .badge{font:600 12px/1.6 Arial,sans-serif;color:var(--muted);margin:0;padding:0;background:transparent;border:0}
+#pages button.selected .badge{color:var(--accent)}
+#pages button:hover:enabled{border-color:var(--accent)}
+.preview nav{margin:0 0 14px;padding:6px 0 12px;border-color:var(--line)}
+#tools .whole{color:var(--accent);font-weight:700}
+#page{font-variant-numeric:tabular-nums}
+#screen{border-radius:6px}
+#gridBody .card{border-radius:9px}
+#gridBody .insert{background:#ae3613}
+#gridBody .insert:hover{background:#8b2709}
+#deletePages:enabled{color:var(--warn)}
+#tabs{display:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:1050px){
+ header{display:flex;height:64px;flex-wrap:nowrap;padding:0 16px}
+ header strong{width:auto}
+ #mode{margin-left:auto}
+ #tabs{display:flex;margin:0;background:var(--panel);border-bottom:1px solid var(--line);height:46px;gap:0}
+ #tabs button{flex:1;height:100%;background:transparent;border:0;border-radius:0;font-size:14px;color:var(--muted)}
+ #tabs button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -3px var(--signal)}
+ main{display:block;padding:0;height:calc(100dvh - 110px)}
+ main section,main section:first-child,main .preview{height:100%;padding:16px;border:0;margin:0}
+ main section:not(.visiblePane){display:none}
+ main .order:has(#order:empty){height:100%}
+ .preview:not(.showPreview) #pages{height:auto;flex:1}
+ #screen{max-width:min(100%,45vh);margin:0 auto}
+ #tools{margin-left:auto}
+}
+@media(max-width:650px){
+ header{gap:4px;padding:0 12px}
+ header span,header strong:after{display:none}
+ header strong{font-size:16px;gap:6px}
+ header i{gap:2px}
+ header i b{width:3px}
+ #mode,#settings{font-size:0;width:34px;height:36px;justify-content:center;padding:5px;gap:0}
+ #settings:before{content:"⚙";font-size:18px}
+ #download{font-size:12px;padding:9px}
+ #tools{width:100%;justify-content:center}
+ #gridBody .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #gridBody .card{font-size:12px}
+}
+
+#library .row[data-position]:not([data-position=""]) em:after{content:"콘티 " attr(data-position) "번";font:600 11px "Malgun Gothic",sans-serif;color:var(--accent);margin-left:9px}
+#library .row:has(.title:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
+#order .row .title{font-size:15px}
+#summary:not(:empty){margin:0 0 10px;padding:6px 0 8px}
+.order h2{margin-bottom:10px}
+header strong i b{background:var(--signal)}
+header strong i{background:transparent}
+#library .row button:last-child{min-width:32px}
+@media(max-width:650px){header>span{display:block;font-size:15px;padding:0;margin-right:2px}#mode{margin-left:auto}#download{padding:8px;font-size:12px}}
+@media(max-width:374px){header>span{display:none}}
 </style>
 <header>
   <strong><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>섬김팀</strong>
@@ -155,11 +253,16 @@ button.primary,#library .row button:last-child:enabled,#tools .whole,#editPages,
   <button id="settings">⚙　화면 설정</button>
   <button id="download" class="primary" disabled>↓　PPT 다운로드</button>
 </header>
+<nav id="tabs" aria-label="작업 영역">
+  <button aria-pressed="true">곡 목록</button>
+  <button aria-pressed="false">찬양 콘티 <span id="tabCount"></span></button>
+  <button aria-pressed="false">슬라이드</button>
+</nav>
 <main>
-  <section class="library">
+  <section class="library visiblePane">
     <h2>곡 목록 <small id="count"></small><button id="newSong" class="primary" style="margin-left:auto;font-size:14px" disabled>＋ 새 곡</button></h2>
     <div id="notice" role="status"></div>
-    <input type="search" id="search" placeholder="곡명, 별칭, 가사, ID 검색" aria-label="곡 검색">
+    <input type="search" id="search" placeholder="곡명, 별칭, 가사, ID 검색" aria-label="곡 검색" autocomplete="off" aria-keyshortcuts="/" title="/ 키로 검색창 이동">
     <div class="scroll" id="library"></div>
   </section>
   <section class="order">
@@ -263,7 +366,7 @@ function add(song) {
   const copy = {...song, slides: [...song.slides], hidden: new Set()};
   list.push(copy);
   select(copy);
-  $("order").lastChild.scrollIntoView({block:"nearest"});
+  $("order").scrollTop=$("order").scrollHeight;
 }
 
 function move(i, direction) {
@@ -277,7 +380,10 @@ function move(i, direction) {
 function row(song, i) {
   const el = document.createElement("div");
   el.className = "row" + (song === active ? " selected" : "");
-  const title = button((i >= 0 ? (i+1) + ". " : "") + song.title, () => select(song), song.title, "title");
+  const title = button((i >= 0 ? (i+1) + ". " : "") + song.title, () => {
+    select(song);
+    if(matchMedia("(max-width:1050px)").matches) switchPane(2);
+  }, song.title, "title");
   const meta = document.createElement("em");
   meta.textContent = song.song_id + "  ·  " + remaining(song).length + "장";
   title.append(meta);
@@ -309,12 +415,19 @@ function search() {
 function render() {
   $("order").replaceChildren(...list.map(row));
   $("total").textContent = list.length + "곡";
+  $("tabCount").textContent = list.length ? "("+list.length+")" : "";
   const blanks = $("gap").checked ? list.length : 0;
   const count = list.reduce((n,s) => n + remaining(s).length, blanks);
   $("download").disabled = !list.length;
   $("summary").textContent = list.length ? "총 " + count + "장 · 빈 화면 " + blanks + "장" : "";
+  const positions = new Map();
+  list.forEach((song,i)=>{
+    if(!positions.has(song.song_id)) positions.set(song.song_id,[]);
+    positions.get(song.song_id).push(i+1);
+  });
   for (const el of $("library").children) {
-    el.classList.toggle("selected", el.firstChild.title === active.title && !picked());
+    el.classList.toggle("selected", el.dataset.songId === active.song_id);
+    el.dataset.position=(positions.get(el.dataset.songId)||[]).join(", ");
   }
   preview();
 }
@@ -495,6 +608,7 @@ const basicRow = row;
 row = function(song, i) {
   const element = basicRow(song, i);
   element.dataset.songId = song.song_id;
+  if(i<0)element.dataset.position=list.flatMap((s,j)=>s.song_id===song.song_id?[j+1]:[]).join(", ");
   if (i < 0) element.classList.toggle("selected",song.song_id===active?.song_id);
   return element;
 };
@@ -524,7 +638,7 @@ preview = function() {
   cards.forEach((card,i)=>{
     const badge = document.createElement("span");
     badge.className = "badge";
-    const label = i===0 && titlePage ? "[타이틀]" : "["+(++number)+"]";
+    const label = i===0 && titlePage ? "타이틀" : String(++number).padStart(2,"0");
     badge.textContent = label;
     const body = document.createElement("span");
     body.className = "body";
@@ -734,5 +848,20 @@ render=function(){
   refreshEditor();
   $("editPages").disabled=!list.length;
 };
+</script>
+<script>
+function switchPane(index){
+  document.querySelectorAll("main > section").forEach((s,i)=>s.classList.toggle("visiblePane",i===index));
+  [...$("tabs").children].forEach((tab,i)=>tab.setAttribute("aria-pressed",String(index===i)));
+  if(index===2 && active) preview();
+}
+[...$("tabs").children].forEach((tab,i)=>tab.onclick=()=>switchPane(i));
+document.addEventListener("keydown",e=>{
+  if(e.key!=="/" || e.ctrlKey || e.altKey || e.metaKey || document.querySelector("dialog[open]") || e.target.matches("input,textarea,select"))return;
+  e.preventDefault();
+  switchPane(0);
+  $("search").focus();
+  $("search").select();
+});
 </script>
 </html>
