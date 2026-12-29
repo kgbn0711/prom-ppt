@@ -80,15 +80,19 @@ input[type=checkbox]{accent-color:var(--navy);width:16px;height:16px}
 .preview nav>button{width:32px;padding:0}.preview #page{color:var(--muted);font-variant-numeric:tabular-nums;min-width:45px;text-align:center}
 #tools{margin-left:auto;gap:4px}#tools button{font-size:13px;color:var(--accent);padding:5px 7px}
 #pages{display:grid;align-content:start;min-height:0;flex:1;gap:12px;overflow:auto;max-height:none;padding:2px 3px 8px}
-.preview[data-view=grid] #pages{grid-template-columns:repeat(2,minmax(0,1fr))}
+.preview[data-view=grid] #pages{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;align-items:start}
+.preview[data-view=list] #pages{grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content}
 #pages button{position:relative;display:flex;align-items:center;min-width:0;gap:10px;padding:12px;margin:0;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px;line-height:1.45;overflow:hidden}
 #pages .badge{flex:none;color:var(--muted);font:650 13px/1.4 monospace;letter-spacing:0}
 #pages .body{overflow-wrap:anywhere}
 #pages button.selected{border-color:var(--active);box-shadow:0 0 0 1px var(--active);background:var(--tint)}
 #pages .off{opacity:.65;text-decoration:line-through}
-.preview[data-view=grid] #pages button{display:flex;flex-direction:column-reverse;align-items:stretch;gap:0;padding:0}
+.preview[data-view=grid] #pages button{display:flex;flex-direction:column-reverse;align-items:stretch;gap:0;padding:0;container-type:inline-size}
 .preview[data-view=grid] #pages .badge{padding:5px 9px}
-.miniSlide{aspect-ratio:4/3;width:100%;container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;letter-spacing:normal;font-weight:700}
+.miniSlide{width:100%;min-height:75cqw;flex:none;container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;letter-spacing:normal;font-weight:700}
+.miniSlide{padding-block:2cqw}
+.miniSlide>span{flex:none}
+.preview[data-view=list] #pages .body{min-width:0;white-space:pre-wrap;text-align:left}
 .miniSlide span{white-space:pre-wrap;line-height:1.2;text-align:center;width:100%;overflow-wrap:anywhere}
 #screen{position:relative;container-type:inline-size;aspect-ratio:4/3;max-height:none;width:min(100%,65vh);margin:8px auto 0;border-radius:5px}
 #screen .frame{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;letter-spacing:normal}
