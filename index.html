@@ -373,20 +373,26 @@ async function download() {
   try {
     const ppt = new PptxGenJS();
     ppt.layout = "LAYOUT_4x3";
+    ppt.defineSlideMaster({
+      title:"PROM",
+      objects:[{placeholder:{text:"",options:{
+        name:"lyrics",type:"title",x:0,y:0,w:10,h:7.5,margin:0,
+        fontFace:font(),fontSize:Number($("normal").value),bold:true,
+        color:$("ink").value.slice(1),align:"center",valign:"middle"
+      }}}]
+    });
     const background = {color:$("bg").value.slice(1)};
     list.forEach(song => {
       const slides = remaining(song);
       if ($("gap").checked) slides.push("");
       slides.forEach((s,n) => {
-        const slide = ppt.addSlide();
+        const slide = ppt.addSlide({masterName:"PROM"});
         slide.background = background;
         const runs = s.split("\n").map(line => ({
           text:line, options:{fontSize:size(line), breakLine:true}
         }));
         slide.addText(runs, {
-          shape:"rect", isTextBox:false, objectName:"찬양 가사",
-          fill:{color:background.color, transparency:100},
-          line:{transparency:100, width:0},
+          placeholder:"lyrics", objectName:"찬양 가사",
           x:0, y:0, w:10, h:7.5,
           margin:0, fontFace:font(), fontSize:Number($("normal").value), bold:true,
           align:"center", valign:"middle", color:$("ink").value.slice(1),
