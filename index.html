@@ -54,6 +54,33 @@ input[type=checkbox]{accent-color:var(--accent)}
  main{padding:12px}
 }
 @media(max-width:350px){header span{display:none}}
+:root{--bar:#544be6;--divide:#edf0f5}
+:root[data-mode=dark]{--bg:#0e1016;--panel:#1c202b;--line:#424b60;--divide:#272e3b;--bar:#ada5ff;--soft:#242a36;--tint:#353354}
+header{border-bottom-color:var(--divide)}
+.row.selected,#pages button.selected{box-shadow:inset 4px 0 var(--bar);border-radius:9px;background:var(--tint)}
+.row{padding-inline:10px;border-color:var(--divide)}
+#library .row button:nth-child(2){background:transparent;border-color:transparent;color:var(--muted);font-size:12px;font-weight:500;padding:6px}
+#library .row button:last-child:enabled{background:#5248d9;color:#fff;border:0;width:32px;height:32px;font-size:20px;padding:0}
+#library .row button:last-child:hover:enabled{background:#3930b8;color:white}
+#order:empty:after{content:"아직 추가한 곡이 없습니다";display:block;color:var(--ink);font-size:16px;font-weight:700;margin-bottom:6px}
+#order:empty{margin:auto auto 0;flex:none}
+.order:has(#order:empty) footer{margin:0 auto auto;text-align:center;padding:0;border:0}
+.order:has(#order:empty) footer:before{content:"곡 목록에서 +를 눌러 콘티를 만들어 보세요.";display:block;font-size:13px;color:var(--muted)}
+.order:has(#order:empty) footer{font-size:0}
+.order label{display:block;margin:0 0 6px;font-weight:600;font-size:13px;color:var(--muted)}
+#screen{position:relative;container-type:inline-size}
+#screen .frame{position:absolute;inset:4.08% 1% 3.25% .5%;display:flex;flex-direction:column;justify-content:center;align-items:center;white-space:normal;letter-spacing:normal}
+#screen .frame div{width:100%;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center}
+#pages button{display:flex;align-items:flex-start;gap:12px;padding:10px 12px}
+#pages .badge,#currentLabel{font-weight:700;color:var(--accent);flex:none;font-variant-numeric:tabular-nums}
+#pages .badge{min-width:34px;text-align:center}
+#pages .body{overflow-wrap:anywhere}
+#tools .whole{background:var(--tint);color:var(--accent);border-color:transparent;font-size:13px}
+#fitHint{font-size:12px;color:var(--warn);margin-top:6px}
+#fitHint:empty{display:none}
+.preview{overflow:auto}
+#pages{min-height:120px}
+@media(max-width:680px){.order{height:53dvh}.order:has(#order:empty){height:330px}}
 </style>
 <header>
   <strong><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>섬김팀</strong>
@@ -71,7 +98,8 @@ input[type=checkbox]{accent-color:var(--accent)}
   </section>
   <section class="order">
     <h2>예배 콘티 <small id="total">0곡</small></h2>
-    <input id="name" aria-label="PPT 파일명" value="경배와 찬양" maxlength="90">
+    <label for="name">예배 제목 · PPT 파일명</label>
+    <input id="name" placeholder="예: 주일 2부 찬양" maxlength="90">
     <div class="scroll" id="order"></div>
     <footer id="summary">곡 목록에서 + 버튼을 눌러 추가하세요.</footer>
   </section>
@@ -79,6 +107,7 @@ input[type=checkbox]{accent-color:var(--accent)}
     <h2>슬라이드 미리보기</h2>
     <div id="info"></div>
     <div id="screen"></div>
+    <div id="fitHint" role="status"></div>
     <nav><button id="prev" aria-label="이전 슬라이드">‹</button><span id="page"></span><button id="next" aria-label="다음 슬라이드">›</button></nav>
     <div id="tools"></div>
     <div id="pages" class="scroll"></div>
@@ -127,4 +156,73 @@ showMode();
 </script>
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script>
+// 기존 app.js의 슬라이드 데이터와 편집 상태를 그대로 사용합니다.
+const basicPreview = preview;
+const basicRow = row;
+row = function(song, i) {
+  const element = basicRow(song, i);
+  element.dataset.songId = song.song_id;
+  if (i < 0) element.classList.toggle("selected",song.song_id===active?.song_id);
+  return element;
+};
+
+function checkBounds() {
+  const frame = document.querySelector("#screen .frame");
+  if (!frame) return;
+  const lines = [...frame.children];
+  const exceeds = lines.reduce((sum,line)=>sum+line.getBoundingClientRect().height,0)>frame.clientHeight+1;
+  const wrapped = lines.some(line=>line.clientHeight>parseFloat(getComputedStyle(line).lineHeight)+1);
+  $("fitHint").textContent = exceeds ? "화면 높이를 넘습니다. 슬라이드를 나누거나 글자를 줄여 주세요." :
+    wrapped ? "긴 줄이 자동으로 줄바꿈됩니다. PPT에서도 배치를 확인하세요." : "";
+}
+new ResizeObserver(checkBounds).observe($("screen"));
+
+preview = function() {
+  const scroll = $("pages").scrollTop;
+  basicPreview();
+  const screen = $("screen");
+  const frame = document.createElement("div");
+  frame.className = "frame";
+  frame.append(...screen.children);
+  screen.append(frame);
+  const titlePage = [active.title,...active.aliases].some(t=>t.trim() && norm(t)===norm(active.slides[0]));
+  let number = 0;
+  const cards = [...$("pages").children];
+  cards.forEach((card,i)=>{
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    const label = i===0 && titlePage ? "[타이틀]" : "["+(++number)+"]";
+    badge.textContent = label;
+    const body = document.createElement("span");
+    body.className = "body";
+    body.textContent = (active.hidden.has(i) ? "(제외) " : "") + active.slides[i];
+    card.replaceChildren(badge, body);
+    card.setAttribute("aria-label",label+" "+body.textContent);
+    card.setAttribute("aria-current",String(i===page));
+    if(i===page) {
+      const tag = badge.cloneNode(true);
+      tag.id="currentLabel";
+      $("page").prepend(tag,"　");
+    }
+  });
+  const pagesEl = $("pages");
+  pagesEl.scrollTop = scroll;
+  const current = cards[page].getBoundingClientRect();
+  const bounds = pagesEl.getBoundingClientRect();
+  if(current.top<bounds.top || current.height>bounds.height) pagesEl.scrollTop+=current.top-bounds.top;
+  else if(current.bottom>bounds.bottom) pagesEl.scrollTop+=current.bottom-bounds.bottom;
+  if(!picked()){
+    const addAll = $("tools").firstChild;
+    addAll.textContent = "＋ 이 곡 전체 담기";
+    addAll.title = "모든 슬라이드를 콘티에 추가";
+    addAll.setAttribute("aria-label",addAll.textContent);
+    addAll.className = "whole";
+  }
+  for(const item of $("library").children){
+    item.classList.toggle("selected",item.dataset.songId===active.song_id);
+  }
+  checkBounds();
+};
+</script>
 </html>
