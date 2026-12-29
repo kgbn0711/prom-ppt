@@ -95,6 +95,45 @@ header{border-bottom-color:var(--divide)}
 .tiles small{display:block;width:fit-content;margin-bottom:7px}
 .tiles .excluded{opacity:.65;text-decoration:line-through}
 #gridStatus{color:var(--muted);font-size:13px;margin:4px 0}
+#gridBody .insert{background:#11694e;color:white;padding:6px;text-align:center;font-size:12px;grid-column:1/-1}
+#gridBody .insert:hover{background:#08513a;color:white}
+#gridBody .card:disabled{opacity:.85;cursor:default}
+#gridBody .card[draggable=true]{cursor:grab}
+#gridBody .card[data-drop=before]{box-shadow:inset 5px 0 #18bd88}
+#gridBody .card[data-drop=after]{box-shadow:inset -5px 0 #18bd88}
+#gridBody h3 button{margin-left:14px;font-size:12px;padding:5px 9px}
+#deletePages:enabled{color:var(--warn)}
+#editor input{min-width:0}
+@media(max-width:680px){#gridBar button{padding:6px;font-size:12px}#gridEdit{padding:12px;font-size:12px}}
+:root{--bg:#F7F8FA;--panel:#fff;--ink:#20242a;--muted:#626a75;--line:#E5E7EB;--soft:#f7f8fa;--accent:#116d60;--tint:#e8f5f1;--bar:var(--accent);--divide:#edf0f2;--shadow:none}
+:root[data-mode=dark]{--bg:#141618;--panel:#202326;--ink:#f1f3f4;--muted:#b1b7be;--line:#383d42;--soft:#292d31;--accent:#77dbbe;--tint:#203f39;--bar:var(--accent);--divide:#303539}
+header i{background:var(--ink)}
+header i b{background:var(--panel)}
+header{border-bottom-color:var(--divide)}
+main{gap:0;padding:18px 2vw}
+main section{border:0;border-radius:0;box-shadow:none;padding:18px; background:var(--panel)}
+main section:first-child{border-radius:14px 0 0 14px}
+main section+section{border-left:1px solid var(--line)}
+main .preview{background:var(--soft);border-radius:0 14px 14px 0}
+button.primary,#library .row button:last-child:enabled,#tools .whole,#editPages,#newSong,#settings,#mode,#tools button,nav button{background:transparent;color:var(--ink);border-color:transparent}
+#library .row button:last-child:hover:enabled,button.primary:hover:enabled,#settings:hover,#editPages:hover:enabled,#newSong:hover:enabled,#tools button:hover:enabled{background:var(--tint);color:var(--accent)}
+#download,#download:hover:enabled{background:var(--ink);color:var(--panel);border:0}
+#download:hover:enabled{opacity:.85}
+#summary{font-size:12px;color:var(--muted);padding:0;border:0;margin:0;font-weight:500;letter-spacing:0}
+.order h2{flex-wrap:wrap;gap:6px}
+#order:empty{margin:auto}
+#order:empty:after{content:"아직 추가한 곡이 없습니다\A곡 목록에서 +를 눌러 콘티를 만들어 보세요.";white-space:pre-line;font-size:13px;line-height:2}
+.order:has(#order:empty) #summary{display:none}
+.preview nav{flex-wrap:wrap;gap:4px;padding:5px 2px;border-bottom:1px solid var(--line);margin:5px 0 12px}
+#tools{margin-left:auto;gap:2px}
+#tools button{padding:6px;font-size:12px}
+#stripTitle{font-size:14px;margin:0 0 8px;overflow-wrap:anywhere}
+#pages{display:flex;overflow:auto;gap:8px;margin:0;min-height:105px;flex:1;align-items:stretch}
+#pages button{width:148px;flex:none;display:block;margin:0 0 5px;padding:10px;overflow:auto;line-height:1.45;border-radius:8px;font-size:12px}
+#pages .badge{display:block;width:fit-content;text-align:left;margin-bottom:4px}
+#pages button.selected{border-color:var(--accent);box-shadow:inset 0 3px var(--accent)}
+@media(max-width:1050px){main{gap:12px}main section,main section:first-child,main .preview{border-radius:12px;border:0}#pages{flex:none;height:152px}}
+@media(max-width:680px){main{padding:12px}main section{padding:13px}#tools{margin:auto}#download{color:var(--panel)}}
 </style>
 <header>
   <strong><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>섬김팀</strong>
@@ -111,19 +150,18 @@ header{border-bottom-color:var(--divide)}
     <div class="scroll" id="library"></div>
   </section>
   <section class="order">
-    <h2>예배 콘티 <small id="total">0곡</small></h2>
+    <h2>찬양 콘티 <small id="total">0곡</small><span id="summary" role="status"></span></h2>
     <label for="name">예배 제목 · PPT 파일명</label>
-    <input id="name" placeholder="예: 주일 2부 찬양" maxlength="90">
+    <input id="name" placeholder="예: 동수 첫째날" maxlength="90">
     <div class="scroll" id="order"></div>
-    <footer id="summary">곡 목록에서 + 버튼을 눌러 추가하세요.</footer>
   </section>
   <section class="preview">
     <h2>슬라이드 미리보기<button id="editPages" class="primary">편집 모드</button></h2>
     <div id="info"></div>
     <div id="screen"></div>
     <div id="fitHint" role="status"></div>
-    <nav><button id="prev" aria-label="이전 슬라이드">‹</button><span id="page"></span><button id="next" aria-label="다음 슬라이드">›</button></nav>
-    <div id="tools"></div>
+    <nav><button id="prev" aria-label="이전 슬라이드">‹</button><span id="page"></span><button id="next" aria-label="다음 슬라이드">›</button><div id="tools"></div></nav>
+    <h3 id="stripTitle"></h3>
     <div id="pages" class="scroll"></div>
   </section>
 </main>
@@ -172,11 +210,12 @@ showMode();
   <div id="gridBar">
     <strong>슬라이드 편집</strong>
     <button id="copyPages">복사</button>
-    <button id="pastePages" class="primary">선택한 장 뒤에 붙여넣기</button>
+    <button id="deletePages">선택 삭제</button>
+    <button id="undoPages">↶ 되돌리기</button>
     <button id="clearPages">선택 해제</button>
     <button id="exitPages" style="margin-left:auto">완료</button>
   </div>
-  <div>여러 장을 클릭해 복사한 뒤, 넣을 위치 한 장을 클릭하고 붙여넣으세요. Ctrl+C / Ctrl+V도 가능합니다.</div>
+  <div>카드를 클릭해 여러 장 선택 · 드래그로 순서 변경 · 복사 후 삽입 버튼 클릭 · Ctrl+Z 되돌리기</div>
   <div id="gridStatus" role="status"></div>
   <div id="gridBody"></div>
 </dialog>
@@ -230,7 +269,7 @@ function row(song, i) {
   title.append(meta);
   el.append(title);
   if (i < 0) {
-    el.append(button("편집", () => editSong(song), song.title + " 편집"),button("+", () => add(song), song.title + " 추가"));
+    el.append(button("가사 편집", () => editSong(song), song.title + " 가사 편집"),button("+", () => add(song), song.title + " 추가"));
   } else {
     const up = button("↑", () => move(i,-1), "위로 이동");
     const down = button("↓", () => move(i,1), "아래로 이동");
@@ -259,7 +298,7 @@ function render() {
   const blanks = $("gap").checked ? Math.max(0,list.length-1) : 0;
   const count = list.reduce((n,s) => n + remaining(s).length, blanks);
   $("download").disabled = !list.length;
-  $("summary").textContent = list.length ? "총 " + count + "장 · 곡 사이 빈 화면 " + blanks + "장" : "곡 목록에서 + 버튼을 눌러 추가하세요.";
+  $("summary").textContent = list.length ? "총 " + count + "장 · 빈 화면 " + blanks + "장" : "";
   for (const el of $("library").children) {
     el.classList.toggle("selected", el.firstChild.title === active.title && !picked());
   }
@@ -475,12 +514,13 @@ preview = function() {
       $("page").prepend(tag,"　");
     }
   });
+  $("stripTitle").textContent = active.title+" · ["+(page+1)+"/"+active.slides.length+"]";
   const pagesEl = $("pages");
   pagesEl.scrollTop = scroll;
   const current = cards[page].getBoundingClientRect();
   const bounds = pagesEl.getBoundingClientRect();
-  if(current.top<bounds.top || current.height>bounds.height) pagesEl.scrollTop+=current.top-bounds.top;
-  else if(current.bottom>bounds.bottom) pagesEl.scrollTop+=current.bottom-bounds.bottom;
+  if(current.left<bounds.left) pagesEl.scrollLeft+=current.left-bounds.left;
+  else if(current.right>bounds.right) pagesEl.scrollLeft+=current.right-bounds.right;
   if(!picked()){
     const addAll = $("tools").firstChild;
     addAll.textContent = "＋ 이 곡 전체 담기";
@@ -495,80 +535,158 @@ preview = function() {
 };
 </script>
 <script>
-const chosen = new Set();
-let copied = [];
-function updateSelection(){
-  $("copyPages").disabled = !chosen.size;
-  $("pastePages").disabled = !copied.length || chosen.size!==1;
-  $("gridStatus").textContent = "선택 "+chosen.size+"장 · 복사 "+copied.length+"장";
+const chosen=new Set(), historyPages=[];
+let copied=[], inserting=false, dragging=[], targetSlot;
+function statusPages(message=""){
+  $("copyPages").disabled=$("deletePages").disabled=!chosen.size||inserting;
+  $("undoPages").disabled=!historyPages.length;
+  $("clearPages").textContent=inserting?"붙여넣기 취소":"선택 해제";
+  $("gridStatus").textContent=message || (inserting ? copied.length+"장 복사됨 · 넣을 위치의 초록색 버튼을 누르세요" : "선택 "+chosen.size+"장 · 복사 "+copied.length+"장");
+}
+function snapshot(){
+  historyPages.push(list.map(s=>({slides:[...s.slides],hidden:new Set(s.hidden)})));
+  if(historyPages.length>60)historyPages.shift();
+}
+function refresh(song,i,message){
+  select(song,Math.min(i,song.slides.length-1));
+  inserting=false;
+  fillGrid();
+  statusPages(message);
+  $("gridBody").querySelectorAll(".tiles")[list.indexOf(song)].querySelectorAll(".card")[page].scrollIntoView({block:"nearest"});
+}
+function ordered(){
+  return [...chosen].sort((a,b)=>list.indexOf(a.song)-list.indexOf(b.song)||a.i-b.i);
+}
+function change(items,destination,position,move){
+  const parts=list.map(song=>song.slides.map((text,i)=>({text,off:song.hidden.has(i)})));
+  if(move){
+    for(const item of items){
+      parts[list.indexOf(item.song)][item.i]=null;
+    }
+  }
+  let index=0;
+  if(destination){
+    const dest=parts[list.indexOf(destination)];
+    index=dest.slice(0,position).filter(Boolean).length;
+    dest.splice(position,0,...items.map(item=>({text:item.value,off:move&&item.song.hidden.has(item.i)})));
+  }
+  if(parts.some(group=>!group.some(x=>x&&!x.off))){
+    statusPages("곡마다 포함된 슬라이드가 한 장 이상 필요합니다. 곡 전체는 콘티에서 ×로 빼세요.");
+    return;
+  }
+  snapshot();
+  parts.forEach((group,i)=>{
+    const rows=group.filter(Boolean);
+    list[i].slides=rows.map(r=>r.text);
+    list[i].hidden=new Set(rows.flatMap((r,j)=>r.off?[j]:[]));
+  });
+  refresh(destination||items[0].song,destination?index:items[0].i,items.length+"장 "+(!destination?"삭제":move?"이동":"붙여넣기")+" 완료");
 }
 function fillGrid(){
   chosen.clear();
-  const grid = $("gridBody");
+  const grid=$("gridBody");
   grid.replaceChildren();
   list.forEach((song,index)=>{
-    const h = document.createElement("h3");
-    h.textContent = (index+1)+". "+song.title;
-    const tiles = document.createElement("div");
+    const h=document.createElement("h3");
+    h.textContent=(index+1)+". "+song.title;
+    h.append(button("원래대로",()=>{
+      snapshot();
+      song.slides=[...songs.find(s=>s.song_id===song.song_id).slides];
+      song.hidden.clear();
+      refresh(song,0,"이 곡을 원래대로 복원했습니다.");
+    },"이 곡의 슬라이드 편집 초기화"));
+    const tiles=document.createElement("div");
     tiles.className="tiles";
+    function slot(i){
+      const el=button(i===0?"맨 앞에 붙여넣기":i+"장 뒤에 붙여넣기",()=>change(copied,song,i,false),"여기에 붙여넣기","insert");
+      tiles.append(el);
+    }
+    if(inserting)slot(0);
     song.slides.forEach((value,i)=>{
       const card=document.createElement("button");
+      card.className="card";
       const label=document.createElement("small");
       label.textContent=(i+1)+"장"+(song.hidden.has(i)?" · 제외":"");
       card.append(label,value);
       card.classList.toggle("excluded",song.hidden.has(i));
       card.setAttribute("aria-pressed","false");
       const item={song,i,value,card};
+      card.disabled=inserting;
       card.onclick=()=>{
-        if(chosen.has(item)) chosen.delete(item);
-        else chosen.add(item);
+        if(chosen.has(item))chosen.delete(item);else chosen.add(item);
         card.setAttribute("aria-pressed",String(chosen.has(item)));
-        updateSelection();
+        statusPages();
       };
+      card.draggable=!inserting;
+      card.ondragstart=e=>{
+        dragging=chosen.has(item)?ordered():[item];
+        e.dataTransfer.setData("text/plain",String(i));
+        e.dataTransfer.effectAllowed="move";
+      };
+      card.ondragover=e=>{
+        if(!dragging.length)return;
+        e.preventDefault();
+        const rect=card.getBoundingClientRect();
+        const after=e.clientX>rect.left+rect.width/2;
+        targetSlot=i+Number(after);
+        card.dataset.drop=after?"after":"before";
+      };
+      card.ondragleave=()=>delete card.dataset.drop;
+      card.ondrop=e=>{
+        e.preventDefault();
+        delete card.dataset.drop;
+        if(dragging.length)change(dragging,song,targetSlot,true);
+        dragging=[];
+      };
+      card.ondragend=()=>{dragging=[]};
       tiles.append(card);
+      if(inserting)slot(i+1);
     });
     grid.append(h,tiles);
   });
-  updateSelection();
+  statusPages();
 }
 $("editPages").onclick=()=>{
-  if(!list.length) add(active);
+  historyPages.length=0;
+  inserting=false;
   fillGrid();
   $("gridEdit").showModal();
   $("gridBody").scrollTop=0;
 };
 $("copyPages").onclick=()=>{
-  copied=[...chosen].sort((a,b)=>list.indexOf(a.song)-list.indexOf(b.song)||a.i-b.i).map(x=>x.value);
-  $("clearPages").click();
-};
-$("clearPages").onclick=()=>{
-  chosen.forEach(x=>x.card.setAttribute("aria-pressed","false"));
-  chosen.clear();
-  updateSelection();
-};
-$("pastePages").onclick=()=>{
-  const [{song,i}]=chosen;
-  song.slides.splice(i+1,0,...copied);
-  song.hidden=new Set([...song.hidden].map(n=>n>i?n+copied.length:n));
-  select(song,i+1);
+  copied=ordered().map(x=>({value:x.value}));
+  inserting=true;
   fillGrid();
-  const tile=$("gridBody").querySelectorAll(".tiles")[list.indexOf(song)].children[i+1];
-  tile.scrollIntoView({block:"nearest"});
-  tile.focus({preventScroll:true});
-  $("gridStatus").textContent=copied.length+"장 붙여넣기 완료 · "+song.title+" "+(i+2)+"장부터";
+};
+$("clearPages").onclick=()=>{inserting=false;fillGrid()};
+$("deletePages").onclick=()=>change(ordered(),null,0,true);
+$("undoPages").onclick=()=>{
+  const state=historyPages.pop();
+  if(!state)return;
+  state.forEach((data,i)=>Object.assign(list[i],data));
+  refresh(active,page,"직전 작업을 되돌렸습니다.");
 };
 $("exitPages").onclick=()=>$("gridEdit").close();
-$("gridEdit").onkeydown=e=>{
-  if(!(e.ctrlKey||e.metaKey))return;
-  const target={c:"copyPages",v:"pastePages"}[e.key.toLowerCase()];
-  if(target){e.preventDefault();$(target).click()}
-};
+document.addEventListener("keydown",e=>{
+  if(!$("gridEdit").open)return;
+  const key=e.key.toLowerCase();
+  const mod=e.ctrlKey||e.metaKey;
+  if(mod&&key==="v"&&copied.length){
+    e.preventDefault();
+    if(chosen.size===1){
+      const [anchor]=chosen;
+      change(copied,anchor.song,anchor.i+1,false);
+    }else{inserting=true;fillGrid()}
+    return;
+  }
+  const id=mod?{c:"copyPages",z:"undoPages"}[key]:key==="delete"?"deletePages":null;
+  if(id){e.preventDefault();$(id).click()}
+});
 $("editPages").disabled=true;
 const refreshEditor=render;
 render=function(){
   refreshEditor();
   $("editPages").disabled=!list.length;
-  $("editPages").title=list.length?"콘티 전체 슬라이드 편집":"먼저 콘티에 곡을 담아 주세요";
 };
 </script>
 </html>
