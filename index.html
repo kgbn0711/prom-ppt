@@ -134,6 +134,19 @@ button.primary,#library .row button:last-child:enabled,#tools .whole,#editPages,
 #pages button.selected{border-color:var(--accent);box-shadow:inset 0 3px var(--accent)}
 @media(max-width:1050px){main{gap:12px}main section,main section:first-child,main .preview{border-radius:12px;border:0}#pages{flex:none;height:152px}}
 @media(max-width:680px){main{padding:12px}main section{padding:13px}#tools{margin:auto}#download{color:var(--panel)}}
+.preview:not(.showPreview) :is(#screen,#fitHint){display:none}
+.preview:not(.showPreview) #pages{display:block;height:auto;max-height:none;flex:1}
+.preview:not(.showPreview) #pages button{display:flex;width:100%;gap:12px;font-size:14px;margin-bottom:7px}
+.order #editPages{background:var(--tint);border:1px solid var(--accent);color:var(--accent);padding:7px 10px;font-weight:700}
+#togglePreview{margin-left:auto;font-size:13px}
+.tileWrap{position:relative;display:grid;min-width:0}
+#gridBody .tileWrap .insert{position:absolute;right:4px;top:4px;width:auto;padding:4px 6px;display:none}
+#gridBody .tileWrap .firstSlot{left:4px;right:auto}
+#gridBody .tileWrap .insert{font-size:11px;line-height:1.3;max-height:26px}
+#gridBody.pasting .insert{display:block}
+#gridBody.pasting .card{cursor:default}
+#gridBody.pasting .card small{visibility:hidden}
+@media(max-width:1050px){.preview:not(.showPreview) #pages{flex:none;height:420px}}
 </style>
 <header>
   <strong><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>섬김팀</strong>
@@ -150,13 +163,14 @@ button.primary,#library .row button:last-child:enabled,#tools .whole,#editPages,
     <div class="scroll" id="library"></div>
   </section>
   <section class="order">
-    <h2>찬양 콘티 <small id="total">0곡</small><span id="summary" role="status"></span></h2>
+    <h2>찬양 콘티 <small id="total">0곡</small><button id="editPages">✎ 슬라이드 편집</button></h2>
+    <div id="summary" role="status"></div>
     <label for="name">예배 제목 · PPT 파일명</label>
     <input id="name" placeholder="예: 동수 첫째날" maxlength="90">
     <div class="scroll" id="order"></div>
   </section>
   <section class="preview">
-    <h2>슬라이드 미리보기<button id="editPages" class="primary">편집 모드</button></h2>
+    <h2>슬라이드 목록<button id="togglePreview" aria-pressed="false">미리보기 켜기</button></h2>
     <div id="info"></div>
     <div id="screen"></div>
     <div id="fitHint" role="status"></div>
@@ -519,7 +533,10 @@ preview = function() {
   pagesEl.scrollTop = scroll;
   const current = cards[page].getBoundingClientRect();
   const bounds = pagesEl.getBoundingClientRect();
-  if(current.left<bounds.left) pagesEl.scrollLeft+=current.left-bounds.left;
+  if (!$("togglePreview").matches('[aria-pressed=true]')) {
+    if(current.top<bounds.top || current.height>bounds.height) pagesEl.scrollTop+=current.top-bounds.top;
+    else if(current.bottom>bounds.bottom) pagesEl.scrollTop+=current.bottom-bounds.bottom;
+  } else if(current.left<bounds.left) pagesEl.scrollLeft+=current.left-bounds.left;
   else if(current.right>bounds.right) pagesEl.scrollLeft+=current.right-bounds.right;
   if(!picked()){
     const addAll = $("tools").firstChild;
@@ -535,6 +552,12 @@ preview = function() {
 };
 </script>
 <script>
+$("togglePreview").onclick=function(){
+  const on=document.querySelector(".preview").classList.toggle("showPreview");
+  this.setAttribute("aria-pressed",String(on));
+  this.textContent=on?"미리보기 끄기":"미리보기 켜기";
+  if(active) preview();
+};
 const chosen=new Set(), historyPages=[];
 let copied=[], inserting=false, dragging=[], targetSlot;
 function statusPages(message=""){
@@ -585,6 +608,7 @@ function change(items,destination,position,move){
 function fillGrid(){
   chosen.clear();
   const grid=$("gridBody");
+  grid.classList.toggle("pasting",inserting);
   grid.replaceChildren();
   list.forEach((song,index)=>{
     const h=document.createElement("h3");
@@ -597,11 +621,11 @@ function fillGrid(){
     },"이 곡의 슬라이드 편집 초기화"));
     const tiles=document.createElement("div");
     tiles.className="tiles";
-    function slot(i){
-      const el=button(i===0?"맨 앞에 붙여넣기":i+"장 뒤에 붙여넣기",()=>change(copied,song,i,false),"여기에 붙여넣기","insert");
-      tiles.append(el);
+    function slot(wrapper,i){
+      const el=button(i===0?"맨 앞에 넣기":i+"장 뒤에 넣기",()=>change(copied,song,i,false),"여기에 붙여넣기","insert");
+      if(i===0)el.classList.add("firstSlot");
+      wrapper.append(el);
     }
-    if(inserting)slot(0);
     song.slides.forEach((value,i)=>{
       const card=document.createElement("button");
       card.className="card";
@@ -639,8 +663,12 @@ function fillGrid(){
         dragging=[];
       };
       card.ondragend=()=>{dragging=[]};
-      tiles.append(card);
-      if(inserting)slot(i+1);
+      const wrap=document.createElement("div");
+      wrap.className="tileWrap";
+      wrap.append(card);
+      if(i===0)slot(wrap,0);
+      slot(wrap,i+1);
+      tiles.append(wrap);
     });
     grid.append(h,tiles);
   });
@@ -655,9 +683,17 @@ $("editPages").onclick=()=>{
 };
 $("copyPages").onclick=()=>{
   copied=ordered().map(x=>({value:x.value}));
-  inserting=true;
-  fillGrid();
+  beginPaste();
 };
+function beginPaste(){
+  inserting=true;
+  $("gridBody").classList.add("pasting");
+  for(const card of $("gridBody").querySelectorAll(".card")){
+    card.disabled=true;
+    card.draggable=false;
+  }
+  statusPages();
+}
 $("clearPages").onclick=()=>{inserting=false;fillGrid()};
 $("deletePages").onclick=()=>change(ordered(),null,0,true);
 $("undoPages").onclick=()=>{
@@ -676,7 +712,7 @@ document.addEventListener("keydown",e=>{
     if(chosen.size===1){
       const [anchor]=chosen;
       change(copied,anchor.song,anchor.i+1,false);
-    }else{inserting=true;fillGrid()}
+    }else{beginPaste()}
     return;
   }
   const id=mod?{c:"copyPages",z:"undoPages"}[key]:key==="delete"?"deletePages":null;
