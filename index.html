@@ -384,6 +384,9 @@ async function download() {
           text:line, options:{fontSize:size(line), breakLine:true}
         }));
         slide.addText(runs, {
+          shape:"rect", isTextBox:false, objectName:"찬양 가사",
+          fill:{color:background.color, transparency:100},
+          line:{transparency:100, width:0},
           x:0, y:0, w:10, h:7.5,
           margin:0, fontFace:font(), fontSize:Number($("normal").value), bold:true,
           align:"center", valign:"middle", color:$("ink").value.slice(1),
