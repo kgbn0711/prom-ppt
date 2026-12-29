@@ -2,11 +2,63 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEWSONG J · 찬양 PPT</title>
+<title>섬김팀 · 프롬이</title>
+<script>
+let theme;
+try { theme = localStorage.getItem("prom-theme"); } catch {}
+document.documentElement.dataset.mode = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
 <link rel="stylesheet" href="style.css">
+<style>
+:root{color-scheme:light;--bg:#f3f5fa;--panel:#fff;--ink:#192439;--muted:#607087;--line:#dfe5ef;--soft:#f6f8fc;--accent:#4b4bde;--tint:#eeefff;--warn:#ab4325;--shadow:0 5px 20px #16294906}
+:root[data-mode=dark]{color-scheme:dark;--bg:#10131b;--panel:#1a1f2b;--ink:#f0f3fd;--muted:#a8b4c9;--line:#323a4e;--soft:#222938;--accent:#b2afff;--tint:#313153;--warn:#ffb693;--shadow:none}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.3px}
+header{background:var(--panel);border-bottom:1px solid var(--line);color:var(--ink);height:76px;gap:10px}
+header strong{font:800 20px "Malgun Gothic",sans-serif;letter-spacing:-1px;gap:10px}
+header i{height:37px;width:37px;justify-content:center;background:linear-gradient(140deg,#7475ff,#4237cb);border-radius:12px;gap:2px;margin:0}
+header i b{background:white;width:3px;height:9px}
+header i b:nth-child(even){height:16px}header i b:nth-child(3){height:23px}
+header span{color:var(--muted);font-weight:600;border-color:var(--line);margin-left:4px;padding-left:14px}
+main{gap:16px}
+section,dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:18px}
+button,input,select,#settings,#lyrics{background:var(--panel);border-color:var(--line);color:var(--ink);border-radius:10px}
+input,#lyrics{background:var(--soft)}
+button:hover:enabled,.row:hover,#settings:hover{background:var(--tint);color:var(--accent)}
+.primary,.primary:hover:enabled{background:#5149df;color:white;border-color:transparent}
+.primary:hover:enabled{background:#4036cb}
+#mode{margin-left:auto;display:flex;align-items:center;gap:7px}
+#settings{margin:0}
+#mode svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h2{font-weight:750;font-size:18px}
+small,.selected,.row.selected,.row button:last-child:enabled:hover{color:var(--accent);background:var(--tint)}
+em,footer,#order:empty,#pages .off,#editor span,nav{color:var(--muted)}
+#order:empty:before{color:var(--accent)}
+.row,footer{border-color:var(--line)}
+.row{padding:12px 5px}
+.row .title{color:var(--ink);background:transparent}
+.row button:not(.title){font-size:13px;padding:6px 8px}
+#library .row button:last-child{color:var(--accent);font-size:18px;padding:2px 9px;background:var(--tint);border-color:transparent}
+#notice,#message{color:var(--warn)}
+#pages .selected{border-color:var(--accent)}
+input:focus,button:focus-visible,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+#screen{border-radius:10px}
+#editor{max-height:92dvh}
+#editor span{font-size:13px}
+input[type=checkbox]{accent-color:var(--accent)}
+@media(max-width:680px){
+ header{height:auto;display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 14px}
+ header strong{width:auto;font-size:18px}
+ header span{display:block;grid-row:1;grid-column:1;justify-self:start;margin-left:108px;border:0;padding:0;font-size:13px}
+ #mode{grid-row:1;grid-column:2}
+ #settings,#download,#mode{padding:8px;font-size:13px}
+ main{padding:12px}
+}
+@media(max-width:350px){header span{display:none}}
+</style>
 <header>
-  <strong><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>NEWSONG J</strong>
-  <span>찬양 PPT</span>
+  <strong><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>섬김팀</strong>
+  <span>프롬이</span>
+  <button type="button" id="mode"></button>
   <button id="settings">⚙　화면 설정</button>
   <button id="download" class="primary" disabled>↓　PPT 다운로드</button>
 </header>
@@ -58,6 +110,21 @@
     <button id="save" class="primary">저장</button>
   </form>
 </dialog>
+<script>
+const modeButton = document.getElementById("mode");
+function showMode() {
+  const dark = document.documentElement.dataset.mode === "dark";
+  const icon = dark ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>' : '<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>';
+  modeButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg>' + (dark ? "라이트 모드" : "다크 모드");
+}
+modeButton.onclick = () => {
+  const root = document.documentElement;
+  root.dataset.mode = root.dataset.mode === "dark" ? "light" : "dark";
+  try { localStorage.setItem("prom-theme", root.dataset.mode); } catch {}
+  showMode();
+};
+showMode();
+</script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </html>
