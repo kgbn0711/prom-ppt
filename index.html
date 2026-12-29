@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEWSONG J · 찬양 PPT</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <strong><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>NEWSONG J</strong>
+  <span>찬양 PPT</span>
+  <button id="settings">⚙　화면 설정</button>
+  <button id="download" class="primary" disabled>↓　PPT 다운로드</button>
+</header>
+<main>
+  <section class="library">
+    <h2>곡 목록 <small id="count"></small><button id="newSong" class="primary" style="margin-left:auto;font-size:14px" disabled>＋ 새 곡</button></h2>
+    <div id="notice" role="status"></div>
+    <input type="search" id="search" placeholder="곡명, 별칭, 가사, ID 검색" aria-label="곡 검색">
+    <div class="scroll" id="library"></div>
+  </section>
+  <section class="order">
+    <h2>예배 콘티 <small id="total">0곡</small></h2>
+    <input id="name" aria-label="PPT 파일명" value="경배와 찬양" maxlength="90">
+    <div class="scroll" id="order"></div>
+    <footer id="summary">곡 목록에서 + 버튼을 눌러 추가하세요.</footer>
+  </section>
+  <section class="preview">
+    <h2>슬라이드 미리보기</h2>
+    <div id="info"></div>
+    <div id="screen"></div>
+    <nav><button id="prev" aria-label="이전 슬라이드">‹</button><span id="page"></span><button id="next" aria-label="다음 슬라이드">›</button></nav>
+    <div id="tools"></div>
+    <div id="pages" class="scroll"></div>
+  </section>
+</main>
+<dialog id="options">
+  <form method="dialog">
+    <h2>PPT 화면 설정</h2>
+    <label>글꼴<select id="font"><option>맑은 고딕</option><option>나눔고딕</option><option>Arial</option></select></label>
+    <label>기본 크기 (pt)<input type="number" id="normal" min="10" max="150" required value="100"></label>
+    <label>공백 제외 7자 이상 (pt)<input type="number" id="long" min="10" max="150" required value="88"></label>
+    <label>글자색<input type="color" value="#ffff00" id="ink"></label>
+    <label>배경색<input type="color" value="#000000" id="bg"></label>
+    <label>곡 사이 빈 슬라이드<input id="gap" type="checkbox" checked></label>
+    <button class="primary">적용</button>
+  </form>
+</dialog>
+<script src="pptxgen.bundle.js"></script>
+<dialog id="editor">
+  <form id="songForm">
+    <h2 id="heading"></h2>
+    <label>곡명<input id="songTitle" required maxlength="200"></label>
+    <label>별칭<input id="alias" placeholder="여러 개는 | 로 구분"></label>
+    <label for="lyrics">가사</label>
+    <span>Enter는 줄바꿈, 빈 줄은 다음 슬라이드입니다.</span>
+    <textarea id="lyrics" required></textarea>
+    <div id="message" role="alert"></div>
+    <button type="button" id="cancel">취소</button>
+    <button id="save" class="primary">저장</button>
+  </form>
+</dialog>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</html>

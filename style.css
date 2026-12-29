@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+#editor{width:min(590px,96vw)}
+#editor input{width:78%}
+#lyrics{display:block;width:100%;height:38vh;margin:8px 0;border:1px solid #bacac2;border-radius:8px;padding:12px;font:inherit}
+#editor button{width:auto;min-width:88px}
+#notice,#message{color:#994225;font-size:13px;margin-bottom:8px}
+body{margin:0;background:#f1f4f1;color:#1c322c;font:14px/1.5 "Malgun Gothic",sans-serif;word-break:keep-all}
+header,nav,h2,strong,.row,label,#tools,#info{display:flex;align-items:center;gap:9px}
+header{padding:0 3vw;background:#123c34;color:white;height:76px}
+strong{font:800 21px Arial;letter-spacing:1px}
+i{display:flex;align-items:center;gap:3px;margin-right:6px}
+b{width:4px;background:#bef37f;border-radius:4px;height:13px}
+b:nth-child(even){height:24px}b:nth-child(3){height:34px}
+header span{border-left:1px solid #ffffff40;padding-left:18px;margin-left:9px;color:#d7e7e0}
+button,input,select{font:inherit;color:inherit;border:1px solid #dce3df;background:white;border-radius:8px;padding:9px 12px}
+button{cursor:pointer;font-weight:600;flex-shrink:0}
+button:hover:enabled,.row:hover{background:#edf6ef}
+button:disabled{opacity:.45;cursor:default}
+#settings{margin-left:auto;background:transparent;border-color:#ffffff50;color:white}
+#settings:hover{background:#286052}
+.primary,.primary:hover:enabled{color:#123c34;background:#bef37f;border-color:transparent;padding-inline:19px}
+main{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:18px;padding:24px 3vw;height:calc(100dvh - 76px)}
+section{display:flex;flex-direction:column;min-height:0;min-width:0;background:white;border:1px solid #dfe6df;border-radius:16px;padding:20px}
+h2{font-size:19px;margin:0 0 17px;letter-spacing:-.6px}
+small{font-size:12px;color:#35735c;background:#edf5ee;padding:2px 9px;border-radius:20px;letter-spacing:0}
+input{min-width:0;background:#f7f9f7}
+input:focus,button:focus-visible{outline:2px solid #529a77}
+.scroll{overflow:auto;scrollbar-width:thin;margin-top:12px}
+.row{border-bottom:1px solid #edf0ec;padding:12px 6px;cursor:pointer}
+.row button{padding:4px 8px;font-size:16px}
+.row .title{flex:1;text-align:left;border:none;background:transparent;padding:0;font-size:14px;min-width:0;overflow-wrap:anywhere}
+em{display:block;font:12px/1.7 Arial,sans-serif;color:#667c74;margin-top:4px}
+.selected{background:#e6f4e9;border-radius:8px}
+#order:empty{margin:auto;text-align:center;color:#6b8078}
+#order:empty:before{content:"♫";font-size:42px;display:block;color:#81a596;margin-bottom:12px}
+#order:empty:after{content:"아직 추가한 곡이 없습니다"}
+footer{margin-top:auto;padding-top:16px;border-top:1px solid #e1e9e4;color:#517067;font-size:13px}
+#info{margin-bottom:12px;font-weight:bold;justify-content:space-between}
+#screen{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;align-items:center;container-type:inline-size;flex:none;overflow:hidden}
+#screen div{white-space:pre;font-weight:700;line-height:1.2}
+nav{justify-content:center;margin:12px 0;font-size:13px}
+nav button{padding:0 12px;font-size:20px}
+#tools{flex-wrap:wrap}
+#tools button{padding:6px 9px;font-size:12px}
+#pages button{display:block;text-align:left;width:100%;margin-bottom:5px;white-space:pre-line;font-size:13px}
+#pages .selected{border-color:#649e80}
+#pages .off{text-decoration:line-through;color:#82928a}
+dialog{border:none;border-radius:16px;padding:26px;width:min(380px,95vw);color:inherit}
+dialog::backdrop{background:#0e241f70}
+label{justify-content:space-between;margin:14px 0}
+label input{max-width:85px}input[type=color]{padding:2px}
+form button{width:100%}
+@media(max-width:1050px){main{grid-template-columns:1fr 1fr;height:auto}section{height:65vh}.preview{grid-column:1/-1;height:auto}#screen{width:min(100%,550px);margin:auto}#pages{max-height:320px}}
+@media(max-width:680px){header{flex-wrap:wrap;height:auto;padding:14px;gap:6px}header span{display:none}strong{width:100%;font-size:17px}#settings{margin:0}main{display:block}section{margin-bottom:12px;height:46vh;padding:14px}}
