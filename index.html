@@ -2,19 +2,22 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>섬김팀 · 프롬이</title>
+<title>HOW_service Prom</title>
+<meta property="og:title" content="HOW_service Prom">
+<meta property="og:site_name" content="HOW_service Prom">
+<meta name="twitter:title" content="HOW_service Prom">
 <script>
 let theme;
 try { theme = localStorage.getItem("prom-theme"); } catch {}
 document.documentElement.dataset.mode = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 </script>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light;--bg:#eff2f6;--panel:#fff;--soft:#f5f7fa;--card:#fff;--ink:#182235;--muted:#526175;--line:#d7dde5;--divide:#e7ebf0;--navy:#183257;--accent:#244e82;--tint:#eaf0f8;--active:#385d91;--good:#176043;--good-bg:#e0f1e8;--warn:#a73638}
 :root[data-mode=dark]{color-scheme:dark;--bg:#111418;--panel:#181b20;--soft:#20242b;--card:#232830;--ink:#f1f4f8;--muted:#adb7c6;--line:#394250;--divide:#2c333d;--navy:#203b61;--accent:#accaf3;--tint:#223247;--active:#91b3e3;--good:#99dfb4;--good-bg:#203a30;--warn:#f9a0a2}
 *{box-sizing:border-box}
-:root{--ui-font:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+:root{--ui-font:"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 body{font:14px/1.55 var(--ui-font);letter-spacing:-.012em;background:var(--bg);color:var(--ink)}
 button,input,textarea,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px}
 button{min-height:36px;padding:6px 10px;font-weight:550}
